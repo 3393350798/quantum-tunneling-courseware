@@ -1,0 +1,25 @@
+/* Shared page styles: cover, course map, chapter cover, diagrams, end. Chapter styles go in css/ch-*.css. */
+.cover-title { position: absolute; left: 140px; top: 250px; width: 900px; }
+.cover-org { font-size: 28px; color: var(--mist); margin-bottom: 30px; line-height: 1.6; }
+.cover-title .display { margin-bottom: 36px; min-height: 1em; }
+.cover-hint { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; animation: hint 2.4s ease-in-out infinite; }
+@keyframes hint { 50% { opacity: .3; } }
+
+.map { position: relative; width: 1300px; }
+.map-row { display: grid; grid-template-columns: 80px 400px 1fr 140px; align-items: center; height: 72px; gap: 0 20px; }
+.map-row b { font-family: var(--f-display); font-weight: 900; font-size: 40px; color: var(--holo); }
+.map-row strong { font-size: 34px; font-weight: 600; }
+.map-row em { font-style: normal; font-size: 28px; color: var(--mist); text-align: right; }
+.map-row .bar { height: 12px; border-radius: 6px; width: 0; background: linear-gradient(90deg, rgba(143, 216, 255, .35), var(--ink)); box-shadow: 0 0 16px rgba(143, 216, 255, .4); }
+
+.cc-num { position: absolute; left: 112px; top: 96px; font-family: var(--f-display); font-size: 420px; line-height: .82; color: transparent; -webkit-text-stroke: 2px rgba(143, 216, 255, .5); }
+.cc-text { position: absolute; left: 140px; top: 540px; width: 840px; }
+.cc-text .lead { margin: 18px 0 30px; }
+.cc-topics { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.diagram { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+.diagram text { fill: var(--ink); font-family: var(--f-body); font-size: 28px; text-anchor: middle; dominant-baseline: middle; }
+.diagram .wire { fill: none; stroke: rgba(143, 216, 255, .5); stroke-width: 2; }
+
+.end { text-align: center; position: absolute; left: 0; right: 0; top: 650px; }
+.end .lead { margin: 22px auto 0; text-align: center; }

@@ -1,0 +1,284 @@
+/* Physics deck pages (fridge world). Prefix ph-. Loaded after the core css. */
+.title-zone .lead { text-wrap: balance; }
+.ph-kick { font-size: 26px; letter-spacing: .3em; color: var(--mist); }
+
+/* ---------- Cover: title left, the fridge (particles) right, stations labelled beside their plates ---------- */
+.ph-cv-kick { position: absolute; left: 140px; top: 318px; }
+.ph-cv-title { position: absolute; left: 132px; top: 372px; font-family: var(--f-display); font-weight: 900; font-size: 116px;
+  line-height: 1.1; letter-spacing: .02em; white-space: nowrap; }
+.ph-cv-sub { position: absolute; left: 140px; top: 540px; font-size: 40px; color: #dbe5ec; }
+.ph-cv-meta { position: absolute; left: 140px; top: 620px; font-size: 32px; letter-spacing: .2em; color: var(--ink); }
+.ph-stations { position: absolute; inset: 0; list-style: none; pointer-events: none; }
+.ph-stations li { position: absolute; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2px; }
+.ph-stations b { font-family: var(--f-code); font-weight: 600; font-size: 30px; color: #d0bd96; }
+.ph-stations span { font-size: 24px; color: var(--mist); }
+.ph-stations li.on b { color: var(--gold); }
+.ph-stations li.on span { color: var(--ink); }
+.ph-chiptag { position: absolute; left: 640px; top: 758px; display: flex; align-items: center; gap: 14px; color: var(--frost); }
+.ph-chiptag i { width: 190px; height: 2px; background: linear-gradient(90deg, rgba(210, 243, 255, 0), rgba(210, 243, 255, .75)); }
+/* Labels arrive after the plates have assembled. */
+.ph-cover .ph-stations.on, .ph-cover .ph-chiptag.on { transition-delay: 1.6s; }
+
+/* ---------- Station cover: rolling temperature, title, promise; a tag beside the lit plate ---------- */
+.ph-st-text { position: absolute; left: 140px; top: 250px; width: 1000px; }
+.ph-temp { margin: 18px 0 8px; font-family: var(--f-code); font-weight: 600; font-size: 96px; line-height: 1; color: var(--gold); }
+.ph-temp b { font-weight: 600; font-size: 200px; letter-spacing: -.02em; }
+.ph-st .lead { max-width: 820px; margin: 22px 0 30px; }
+.ph-ptag { position: absolute; transform: translateY(-50%); font-family: var(--f-code); font-weight: 600; font-size: 30px; color: var(--gold); opacity: 0; }
+
+/* ---------- Tunnelling demo: controls and exact readout left, schematic right ---------- */
+.ph-leads { position: relative; height: 112px; margin-top: 14px; max-width: 1560px; }
+.ph-leads .lead, .ph-leads > span { position: absolute; left: 0; top: 0; margin: 0; max-width: none; text-wrap: balance; }
+.ph-leads b { color: var(--gold); font-weight: 600; }
+.ph-ctl { position: absolute; left: 140px; top: 360px; width: 620px; display: flex; flex-direction: column; gap: 16px; }
+.ph-row { display: grid; grid-template-columns: 150px 1fr 150px; align-items: center; gap: 20px; height: 56px; font-size: 32px; }
+.ph-row output { font-family: var(--f-code); font-size: 30px; color: var(--ink); text-align: right; }
+.ph-range { -webkit-appearance: none; appearance: none; height: 8px; border-radius: 4px; cursor: pointer;
+  background: linear-gradient(90deg, var(--gold) var(--p, 50%), rgba(210, 243, 255, .18) var(--p, 50%)); }
+.ph-range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: var(--gold);
+  border: 3px solid #0b1e2e; box-shadow: 0 0 14px rgba(243, 199, 126, .6); }
+.ph-seg { display: flex; gap: 12px; }
+.ph-seg button { font: inherit; font-size: 30px; padding: 6px 26px; border-radius: 999px; cursor: pointer; color: var(--mist);
+  background: transparent; border: 1px solid var(--line); }
+.ph-seg button.on { color: #10202c; background: var(--gold); border-color: var(--gold); }
+.ph-card { margin-top: 12px; padding: 22px 30px; border-radius: 14px; background: rgba(8, 24, 38, .72); border: 1px solid var(--line); }
+.ph-T { font-family: var(--f-code); font-weight: 600; font-size: 64px; line-height: 1.15; color: var(--gold); margin: 4px 0 2px; }
+.ph-T sup { font-size: .55em; vertical-align: .9em; line-height: 0; }
+.ph-fig { position: absolute; left: 820px; top: 360px; width: 960px; height: 540px; border-radius: 16px;
+  background: rgba(8, 24, 38, .72); border: 1px solid var(--line); }
+.ph-fig svg { position: absolute; left: 10px; top: 10px; width: 940px; height: 520px; overflow: visible; }
+.ph-elv { stroke: rgba(210, 243, 255, .35); stroke-width: 2; stroke-dasharray: 8 8; }
+.ph-wall { fill: rgba(243, 199, 126, .08); stroke: var(--gold); stroke-width: 3; stroke-linejoin: round; }
+.ph-wave { fill: none; stroke: var(--frost); stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(120, 198, 234, .7)); }
+.ph-fig text { font-family: var(--f-body); font-size: 26px; fill: var(--ink); }
+.ph-figcap { position: absolute; left: 820px; top: 912px; width: 960px; }
+
+/* ---------- 3D rig pages: the rig sits in the stage, labels follow its anchors, the hit area drags to rotate ---------- */
+.ph-rigpage .rig-hit { position: absolute; left: 140px; top: 300px; width: 1640px; height: 680px; cursor: grab; touch-action: none; }
+.ph-rigpage .rig-hit:active { cursor: grabbing; }
+.ph-riglab { position: absolute; transform: translate(-8px, -130%); white-space: nowrap; pointer-events: none;
+  font-size: 26px; color: var(--ink); padding: 6px 16px; border-radius: 999px;
+  background: rgba(3, 10, 18, .88); border: 1px solid var(--line); }
+.ph-riglab::after { content: ''; position: absolute; left: 18px; top: 100%; width: 2px; height: 18px; background: rgba(210, 243, 255, .5); }
+.ph-riglab b { margin-left: 14px; font-family: var(--f-code); font-weight: 600; color: var(--gold); }
+.ph-riglab.big { font-size: 34px; padding: 8px 22px; }
+.ph-riglab.to-l { transform: translate(calc(-100% + 8px), -130%); }
+.ph-riglab.to-l::after { left: auto; right: 18px; }
+.ph-riglab.mid { transform: translate(-50%, 0); font-size: 30px; }
+.ph-riglab.mid::after { display: none; }
+
+/* Safe mode has no 3D, so labels that point at it have nothing to point at. */
+body.safe [data-anchor] { display: none; }
+
+/* ---------- Route map (c00-route): the stops on the left, the machine on the right ---------- */
+.ph-route .rig-hit { left: 1100px; width: 680px; }
+.ph-route-list { position: absolute; left: 140px; top: 320px; width: 880px; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.ph-route-list li { display: grid; grid-template-columns: 190px 1fr; align-items: baseline; padding: 12px 24px; border-radius: 12px;
+  border-left: 3px solid transparent; }
+.ph-route-list b { font-family: var(--f-code); font-weight: 600; font-size: 40px; color: var(--gold); }
+.ph-route-list span { font-size: 34px; color: var(--ink); }
+.ph-route-list li.pass span { color: var(--mist); }
+.ph-route-list li.cur { border-left-color: var(--gold); background: rgba(8, 24, 38, .72); }
+
+/* ---------- Vote cards (c00-hook) ---------- */
+.ph-votes { position: absolute; left: 140px; top: 300px; width: 860px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.ph-vote { display: flex; align-items: center; gap: 18px; min-height: 124px; padding: 18px 26px; border-radius: 16px;
+  border: 1px solid var(--line); background: rgba(8, 24, 38, .72); transition: opacity .5s, background .5s, border-color .5s; }
+.ph-vote b { font-family: var(--f-display); font-weight: 900; font-size: 56px; color: var(--frost); }
+.ph-vote span { font-size: 34px; line-height: 1.3; }
+.ph-votes.done .ph-vote { opacity: .5; }
+.ph-votes.done .ph-vote.right { opacity: 1; border-color: var(--green); background: rgba(116, 232, 184, .14); }
+.ph-votes.done .ph-vote.right b { color: var(--green); }
+.ph-hook-ans { position: absolute; left: 140px; top: 590px; width: 860px; }
+.ph-hook-num { font-family: var(--f-code); font-weight: 600; font-size: 92px; line-height: 1.2; color: var(--gold); white-space: nowrap; }
+.ph-hook-num sup { font-size: .6em; line-height: 0; vertical-align: .62em; }
+.ph-hook-num span { font-family: var(--f-body); font-size: .6em; margin-right: 18px; }
+.ph-hook-ans .small b { color: var(--gold); font-weight: 600; }
+.ph-hit { position: absolute; left: 1606px; top: 560px; width: 2px; height: 2px; }
+.ph-hook-note { position: absolute; left: 140px; top: 912px; width: 1640px; }
+
+/* ---------- Life examples (c01-life) ---------- */
+.ph-life-list { position: absolute; left: 140px; top: 290px; width: 840px; list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.ph-life-list li { padding: 14px 26px 16px; border-radius: 14px; border-left: 3px solid var(--gold); background: rgba(8, 24, 38, .72); }
+.ph-life-list b { display: block; font-size: 34px; font-weight: 600; margin-bottom: 2px; }
+.ph-life-list span { font-size: 28px; line-height: 1.45; color: var(--mist); }
+.ph-life-hit { left: 1000px !important; top: 300px !important; width: 800px !important; height: 620px !important; }
+.ph-life-note { position: absolute; left: 1010px; top: 900px; width: 770px; }
+
+.ph-life-fig { position: absolute; left: 1020px; top: 300px; width: 760px; height: 560px; overflow: visible; }
+.ph-life-fig text { font-family: var(--f-body); font-size: 26px; fill: var(--ink); }
+.ph-life-fig text.g { fill: var(--gold); }
+.ph-life-fig text.q { fill: var(--frost); }
+.ph-life-fig text.in { text-anchor: middle; }
+.ph-life-fig .wall { fill: none; stroke: var(--gold); stroke-width: 4; stroke-linejoin: round; }
+.ph-life-fig .lvl { stroke: rgba(210, 243, 255, .45); stroke-width: 2; stroke-dasharray: 8 8; }
+.ph-life-fig .ball { fill: var(--frost); }
+.ph-life-fig .ball.dim { opacity: .55; }
+.ph-life-fig .tun { fill: none; stroke: var(--ice); stroke-width: 5; stroke-dasharray: 2 13; stroke-linecap: round; }
+.ph-life-fig .arw { fill: var(--ice); }
+.ph-life-fig .gate { fill: rgba(243, 199, 126, .22); stroke: var(--gold); stroke-width: 2; }
+.ph-life-fig .ox { fill: rgba(210, 243, 255, .1); stroke: rgba(210, 243, 255, .35); stroke-width: 1.5; }
+.ph-life-fig .fg { fill: rgba(120, 198, 234, .16); stroke: var(--ice); stroke-width: 2; }
+.ph-life-fig .thin { fill: rgba(243, 199, 126, .55); }
+.ph-life-fig .sub { fill: rgba(167, 122, 62, .24); stroke: var(--gold); stroke-width: 2; }
+.ph-life-fig .e { fill: var(--frost); }
+.ph-life-fig .lead { fill: none; stroke: var(--frost); stroke-width: 2; }
+.ph-life-q { position: absolute; left: 1060px; top: 460px; font-family: var(--f-display); font-weight: 900; font-size: 72px; line-height: 1.25; color: var(--frost); }
+
+/* ---------- Washboard (c02-washboard): controls and voltage readout left, the board right ---------- */
+.ph-wash-hit { left: 700px !important; top: 250px !important; width: 1100px !important; height: 760px !important; }
+.ph-wash .lead { max-width: 1560px; }
+.ph-wash-ctl { position: absolute; left: 140px; top: 330px; width: 560px; display: flex; flex-direction: column; gap: 18px; }
+.ph-wash-read { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.ph-wash-read .ph-T { font-size: 54px; white-space: nowrap; }
+.ph-btn { font: inherit; font-size: 32px; padding: 12px 36px; border-radius: 999px; cursor: pointer; color: #10202c;
+  background: var(--gold); border: 1px solid var(--gold); align-self: flex-start; }
+.ph-btn:active { transform: translateY(1px); }
+.ph-wash-q { position: absolute; left: 140px; top: 716px; width: 560px; display: flex; flex-direction: column; gap: 12px; }
+.ph-wash-q .small { color: var(--ink); }
+
+/* ---------- Escape rate (c03-escape): the board left, the trend plot right ---------- */
+.ph-esc-hit { left: 80px !important; top: 320px !important; width: 900px !important; height: 660px !important; }
+.ph-trend { position: absolute; left: 1020px; top: 340px; width: 760px; height: 480px; border-radius: 16px;
+  background: rgba(8, 24, 38, .72); border: 1px solid var(--line); }
+.ph-trend svg { position: absolute; left: 20px; top: 20px; width: 720px; height: 440px; overflow: visible; }
+.ph-trend .ax { stroke: var(--mist); stroke-width: 2; }
+.ph-tr-line { fill: none; stroke: var(--gold); stroke-width: 5; stroke-linecap: round; }
+.ph-tr-ex { fill: none; stroke: var(--ember); stroke-width: 3; stroke-dasharray: 10 9; }
+.ph-trend text { font-family: var(--f-body); font-size: 26px; fill: var(--ink); }
+.ph-trend text.q { fill: var(--frost); }
+.ph-trend text.h { fill: var(--gold); }
+.ph-trend text.d { fill: var(--ember); }
+.ph-tr-tag { position: absolute; left: 1020px; top: 836px; width: 760px; }
+
+/* ---------- Levels (c03-levels) ---------- */
+.ph-lv-hit { left: 760px !important; top: 260px !important; width: 1040px !important; height: 740px !important; }
+.ph-lv-note { position: absolute; left: 140px; top: 900px; width: 1640px; }
+
+/* ---------- Nobel (c03-nobel) ---------- */
+.ph-nb .h2, .ph-end .h2 { width: fit-content; }
+.ph-nm-list { position: absolute; left: 0; top: 0; width: 1920px; height: 700px; list-style: none; pointer-events: none; }
+.ph-nm-list.on { transition-delay: 1.5s; }
+.ph-nm-list li { position: absolute; left: 140px; width: 1640px; display: flex; align-items: baseline; gap: 44px; line-height: 124px; height: 124px; }
+.ph-nm-list b { font-family: var(--f-display); font-weight: 900; font-size: 96px; color: var(--ink); white-space: nowrap; }
+.ph-nm-list span { font-size: 36px; color: var(--mist); white-space: nowrap; }
+.ph-prize { position: absolute; left: 140px; top: 636px; width: 1640px; }
+.ph-prize p { font-size: 44px; line-height: 1.4; font-weight: 600; }
+.ph-prize p.en { margin-top: 10px; font-size: 30px; line-height: 1.4; font-weight: 400; font-style: italic; color: var(--mist); }
+.ph-year { position: absolute; right: 140px; top: 124px; font-family: var(--f-code); font-weight: 600; font-size: 40px; letter-spacing: .12em; color: var(--gold); }
+.ph-prize-note { position: absolute; left: 140px; top: 860px; width: 1640px; font-size: 28px; }
+
+/* ---------- Qubit (c04-qubit): the Bloch sphere right, a switch sketch left ---------- */
+.ph-qb-hit { left: 760px !important; top: 250px !important; width: 1040px !important; height: 760px !important; }
+.ph-bit { position: absolute; left: 140px; top: 300px; width: 600px; }
+.ph-switch { display: flex; align-items: center; gap: 22px; margin-top: 8px; width: fit-content;
+  padding: 18px 32px; border-radius: 16px; border: 1px solid var(--line); background: rgba(8, 24, 38, .72); }
+.ph-switch i { width: 92px; height: 44px; border-radius: 999px; background: rgba(210, 243, 255, .16); position: relative; }
+.ph-switch i::after { content: ''; position: absolute; left: 6px; top: 6px; width: 32px; height: 32px; border-radius: 50%; background: var(--gold); }
+.ph-switch b { font-family: var(--f-code); font-weight: 600; font-size: 48px; color: var(--gold); }
+.ph-switch span { font-size: 32px; color: var(--mist); }
+.ph-lv2 { position: absolute; left: 140px; top: 500px; width: 600px; }
+.ph-lv2 svg { display: block; width: 560px; height: 300px; margin-top: 10px; overflow: visible; }
+.ph-lv2 .w { fill: none; stroke: var(--gold); stroke-width: 3; }
+.ph-lv2 line { stroke: var(--ice); stroke-width: 4; }
+.ph-lv2 line.d { stroke: rgba(120, 198, 234, .4); stroke-width: 2; }
+.ph-lv2 circle { fill: var(--frost); opacity: .62; }
+.ph-lv2 text { font-family: var(--f-code); font-size: 30px; fill: var(--ink); }
+
+/* ---------- Ladder (c04-ladder) ---------- */
+.ph-lad-hit { left: 140px !important; top: 320px !important; width: 1640px !important; height: 580px !important; }
+.ph-lad-note { position: absolute; left: 140px; top: 930px; width: 1640px; }
+
+/* ---------- Cold (c04-cold): the readout rolls as the camera drops ---------- */
+.ph-cold-read { position: absolute; left: 140px; top: 330px; width: 700px; }
+.ph-cold-read .ph-temp { margin: 0; font-size: 60px; }
+.ph-cold-read .ph-temp b { font-size: 132px; }
+.ph-cold-read .small { font-size: 28px; color: var(--mist); margin: 10px 0 0; }
+.ph-cold-list { position: absolute; left: 140px; top: 640px; width: 640px; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.ph-cold-list li { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 20px; border-radius: 10px;
+  font-size: 30px; border: 1px solid transparent; }
+.ph-cold-list sup { font-size: .8em; line-height: 0; }
+.ph-cold-list li.on { border-color: var(--line); background: rgba(8, 24, 38, .72); }
+.ph-cold-list b { font-family: var(--f-code); font-weight: 600; color: var(--gold); }
+.ph-cold-hit { left: 900px !important; top: 200px !important; width: 900px !important; height: 780px !important; }
+.ph-cold-note { position: absolute; left: 140px; top: 904px; width: 860px; }
+
+/* ---------- Timeline (c05-timeline) ---------- */
+.ph-tl-list { position: absolute; left: 140px; top: 300px; width: 1640px; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.ph-tl-list li { display: grid; grid-template-columns: 120px 210px 1fr; align-items: baseline; gap: 24px;
+  padding: 14px 24px; border-radius: 12px; border-left: 3px solid transparent; }
+.ph-tl-list li.on { border-left-color: var(--gold); background: rgba(8, 24, 38, .72); }
+.ph-tl-list b { font-family: var(--f-code); font-weight: 600; font-size: 34px; color: var(--gold); }
+.ph-tl-list em { font-style: normal; font-size: 32px; color: var(--frost); }
+.ph-tl-list span { font-size: 32px; line-height: 1.4; }
+
+/* ---------- Error correction (c05-qec): the chip left, the error bars right ---------- */
+.ph-qec-hit { left: 80px !important; top: 320px !important; width: 1000px !important; height: 640px !important; }
+.ph-qec-bar { position: absolute; left: 1160px; top: 380px; width: 620px; height: 470px; display: flex; align-items: flex-end;
+  justify-content: space-around; gap: 20px; border-bottom: 2px solid var(--mist); }
+.ph-qec-bar div { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ph-qec-bar i { display: block; width: 110px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--ember), rgba(255, 138, 92, .35)); }
+.ph-qec-bar b { font-size: 30px; font-weight: 600; }
+.ph-qec-bar span { position: absolute; bottom: -48px; font-size: 26px; color: var(--mist); white-space: nowrap; }
+.ph-qec-bar div { position: relative; }
+.ph-qec-axis { position: absolute; left: 1160px; top: 330px; width: 620px; }
+.ph-qec-note { position: absolute; left: 140px; top: 930px; width: 1640px; }
+
+/* ---------- Reality (c05-reality): two columns, then the caveats ---------- */
+.ph-votes-2 { grid-template-columns: repeat(2, 1fr); top: 290px; width: 1640px; }
+.ph-votes-2 .ph-vote { align-items: flex-start; flex-direction: column; gap: 10px; min-height: 0; }
+.ph-votes-2 .ph-vote b { font-size: 44px; }
+.ph-votes-2 .ph-vote span { font-size: 34px; line-height: 1.45; }
+.ph-yn { position: absolute; left: 140px; top: 420px; width: 1640px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.ph-yn b { height: 300px; display: flex; align-items: center; justify-content: center; border-radius: 16px; border: 1px solid var(--line);
+  background: rgba(8, 24, 38, .72); font-family: var(--f-display); font-weight: 900; font-size: 120px; color: var(--frost); }
+.ph-real-list { position: absolute; left: 140px; top: 600px; width: 1640px; list-style: none; display: flex; flex-direction: column; gap: 18px; }
+.ph-real-list li { padding: 18px 28px; border-radius: 14px; border-left: 3px solid var(--frost); background: rgba(8, 24, 38, .72);
+  font-size: 32px; line-height: 1.5; }
+
+/* ---------- Beyond (c05-beyond): the two uses as objects ---------- */
+.ph-bey svg { display: block; width: 700px; height: 250px; margin-bottom: 18px; overflow: visible; }
+.ph-bey text { font-family: var(--f-body); font-size: 28px; fill: var(--ink); }
+.ph-bey text.q { fill: var(--frost); }
+.ph-bey .loop { fill: none; stroke: var(--gold); stroke-width: 10; }
+.ph-bey .jj { fill: var(--frost); }
+.ph-bey .wire { fill: none; stroke: var(--gold); stroke-width: 6; }
+.ph-bey .flux { fill: none; stroke: var(--ice); stroke-width: 4; }
+.ph-bey .fa { fill: var(--ice); }
+
+/* ---------- Closing (c06-end): the three conditions left, the whole fridge right ---------- */
+.ph-end-hit { left: 960px !important; top: 240px !important; width: 840px !important; height: 740px !important; }
+.ph-end-read { position: absolute; right: 140px; top: 116px; font-family: var(--f-code); font-weight: 600; font-size: 48px; color: var(--gold); }
+.ph-end-read b { font-weight: 600; font-size: 80px; }
+.ph-end-list { position: absolute; left: 140px; top: 300px; width: 800px; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.ph-end-list li { display: grid; grid-template-columns: 170px 1fr; column-gap: 20px; padding: 14px 24px 16px; border-radius: 14px;
+  border-left: 4px solid var(--gold); background: rgba(8, 24, 38, .72); }
+.ph-end-list b { grid-row: span 2; font-family: var(--f-display); font-weight: 900; font-size: 48px; line-height: 1.25; }
+.ph-end-list span { font-size: 30px; line-height: 1.45; color: var(--mist); text-wrap: balance; }
+.ph-end-list em { margin-top: 6px; font-style: normal; font-size: 30px; line-height: 1.45; color: var(--ember); }
+
+/* ---------- References (c06-refs) ---------- */
+.ph-refs { position: absolute; left: 140px; top: 300px; width: 1640px; list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.ph-refs li { display: grid; grid-template-columns: 100px 1fr; gap: 20px; align-items: baseline; }
+.ph-refs b { font-size: 30px; color: var(--gold); }
+.ph-refs span { font-size: 28px; line-height: 1.4; color: var(--mist); }
+.ph-refs-note { position: absolute; left: 140px; top: 900px; width: 1640px; }
+
+/* ---------- Appendix equations: fractions, roots and stacked scripts in HTML ---------- */
+.ph-eqs { position: absolute; left: 140px; top: 300px; width: 1640px; display: flex; flex-direction: column; gap: 22px; }
+.ph-eq { margin: 0; font-family: var(--f-code); font-weight: 600; font-size: 46px; line-height: 1.5; color: var(--ink); }
+.ph-eq.sm { font-size: 42px; }
+.ph-eq .v { font-style: italic; color: var(--frost); }
+.ph-eq sub, .ph-eq sup { font-size: .64em; line-height: 0; }
+.ph-eq sup .v, .ph-eq sub .v { font-size: 1em; }
+.ph-eq .dn { display: inline-block; font-size: .72em; font-style: italic; color: var(--frost); transform: translateY(.42em); }
+.ph-eq .pa { font-size: 1.9em; font-weight: 400; line-height: 0; vertical-align: -.08em; color: var(--mist); }
+.ph-eq .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 8px; font-size: .9em; line-height: 1.3; }
+.ph-eq .fr .n { border-bottom: 2px solid var(--ink); padding: 0 12px 4px; }
+.ph-eq .fr .d { padding: 4px 12px 0; }
+.ph-eq .rt-s { font-weight: 400; font-size: 1.14em; margin-right: -1px; }
+.ph-eq .rt { display: inline-block; border-top: 2px solid var(--ink); padding: 3px 6px 0 2px; line-height: 1.15; }
+.ph-app-notes { position: absolute; left: 140px; top: 690px; width: 1640px; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.ph-app-notes li { font-size: 30px; line-height: 1.5; padding-left: 26px; border-left: 3px solid var(--line); }
+.ph-app-notes .v { font-family: var(--f-code); font-style: italic; color: var(--frost); }
+.ph-app-notes sub { font-size: .82em; line-height: 0; }
